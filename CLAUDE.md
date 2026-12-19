@@ -4,6 +4,15 @@ UE 5.7.4 기반 4인 협동 액션 RPG. 런타임 모듈 1개(`Source/AstralBrea
 `Source/AstralBreakEditor`(커스텀 애님 그래프 노드만), Lyra 아키텍처 미러
 (InitState 체인 · AbilitySet · AssetManager/GameData · PawnExtension/HeroComponent 분리).
 
+## Claude Code · Codex 공동 작업
+
+두 에이전트의 공통 규칙은 이 파일에서만 수정한다. 아래 두 절의 도구 이름·권한·명령 형식은 Claude Code 기준이다. Codex는 `AGENTS.md`의 도구 대응을 적용한다. 안전 조건과 사용자 승인 범위는 양쪽에서 지킨다.
+
+- 프로젝트 Skill은 `.claude/skills/<name>/SKILL.md`, 요청받은 공유 Plan은 `.claude/plans/`, 실행 로직은 `Tools/`, 공유 MCP 등록은 `.mcp.json` 한 곳에서 작성한다. 개인 설정·자동 메모리·세션 기록은 서로 복사하지 않는다.
+- 새 체크아웃, Skill·MCP·Hook·도구·에이전트 설정 변경 시 먼저 `Tools/agents/README.md`를 읽고 해당 절의 연결·검증까지 변경한 세션이 맡는다. 다른 세션에서 변경을 이어받았거나 브랜치를 바꿨으면 첫 MCP 사용 전 연결 검사를 한다. 격리된 uigen LLM 단계에는 이 관리 작업을 적용하지 않는다.
+- 에이전트 전환도 아래 '컨텍스트 · 압축 운영'의 재개 절차를 따른다. 상대에게 요약이 없으면 작업 영역 지도부터 시작한다. 인계 시 기존 담당 기록에 역할·브랜치·다음 행동·승인 범위와 미검증 사항을 남긴다. 전환만으로 총괄 권한이 바뀌지 않는다.
+- 같은 체크아웃에서는 공통 파일을 직접 읽는다. 별도 worktree에서는 먼저 현재 루트·브랜치·커밋과 인계 기록을 대조한다. 개인 메모리에만 있는 프로젝트 결정은 담당 세션이 기존 결정 대장에 반영하고, 비공개 기록이나 토큰은 인계하지 않는다.
+
 ## 코드 탐색 규칙
 
 - 파일 읽기는 Bash(`cat`)가 아니라 **Read 도구**를 사용할 것
@@ -41,6 +50,7 @@ UE 5.7.4 기반 4인 협동 액션 RPG. 런타임 모듈 1개(`Source/AstralBrea
 
 | 영역 | 1 지금 상태 · 다음 작업 | 2 결정 · 배제한 접근 | 3 설계 원문 | 4 실험 · 검증 증거 |
 | :--- | :--- | :--- | :--- | :--- |
+| 에이전트 연결 | `Tools/agents/README.md`의 검증 기록과 현재 bridge 검사 결과 | 같은 문서의 자산별 변경 방법 | `Tools/agents/bridge.py` | `Tools/agents/test_bridge.py` |
 | AssetPipeline | `AssetPipeline/AssetPipeline_Docs/STATUS.md` | 같은 폴더 `docs/14_RISKS_AND_DECISIONS.md` 결정 대장 | `…/docs/review/ARCHITECTURE_v0.2_DRAFT.md` §0 ~ 10 | `AssetPipeline/poc/<poc>/R<시각>/`(`progress.md` · `report.md` — Git 밖 · 이 PC) |
 | 그 밖(게임 M1 ~ M8 · uigen · AnimBP · 애니 생성 · StateTree) | 메모리 색인의 해당 항목 → 그 본문이 가리키는 문서 | 〃 | `Docs/Design/*.md`(기획 원문 `game-plan.md`) | 커밋 · 자동 테스트 · 각 도구의 결과 폴더 |
 

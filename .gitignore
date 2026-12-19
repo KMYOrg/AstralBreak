@@ -105,3 +105,8 @@ AssetPipeline/poc/
 # Claude Code — 개인 설정 (팀 공유 설정은 .claude/settings.json)
 .claude/settings.local.json
 .claude/.cache/
+
+# Per-checkout Codex junction and generated, machine-local MCP paths
+/.agents/skills
+/.codex/config.toml
+/.codex/config.toml.new
